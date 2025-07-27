@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="80" height="65" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="101">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="80" height="65" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="103">
  <properties>
   <property name="AllowGrassSurviveInWinter" value="T"/>
   <property name="Outdoors" value="T"/>
@@ -1975,7 +1975,11 @@
     <property name="spawner" value="Forest"/>
    </properties>
   </object>
-  <object id="98" name="greenhouse" gid="3100" x="232" y="279" width="115" height="129"/>
+  <object id="98" name="greenhouse" gid="3100" x="232" y="279" width="115" height="129">
+   <properties>
+    <property name="greenhouse" type="bool" value="true"/>
+   </properties>
+  </object>
   <object id="99" name="greenHouseBound" x="233.333" y="180">
    <polygon points="0,0 0.666667,96.6667 112,95.3333 110,-2.66667"/>
   </object>
@@ -1983,6 +1987,11 @@
    <properties>
     <property name="sensor" type="bool" value="true"/>
     <property name="spawner" value="House"/>
+   </properties>
+  </object>
+  <object id="101" name="greenHouseColider" x="228" y="146" width="123.5" height="137.5">
+   <properties>
+    <property name="sensor" type="bool" value="true"/>
    </properties>
   </object>
  </objectgroup>
