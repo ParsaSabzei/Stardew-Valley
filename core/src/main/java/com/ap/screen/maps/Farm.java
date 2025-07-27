@@ -5,21 +5,20 @@ import com.ap.Constraints;
 import com.ap.GdxGame;
 import com.ap.asset.AssetService;
 import com.ap.asset.MapAsset;
-import com.ap.asset.MusicAsset;
 import com.ap.audio.AudioService;
 import com.ap.input.GameControllerState;
 import com.ap.input.KeyboardController;
 import com.ap.items.Inventory;
 import com.ap.managers.MapManager;
-import com.ap.managers.WeatherManager;
+import com.ap.managers.WeatherEffects;
+import com.ap.model.Season;
 import com.ap.screen.GameScreen;
 import com.ap.system.*;
+import com.ap.system.universal.ITimeListener;
 import com.ap.system.universal.TimeSystem;
 import com.ap.tiled.TiledAshleyConfigurator;
 import com.ap.tiled.TiledMapGenerator;
 import com.ap.tiled.TiledService;
-import com.ap.ui.model.GameViewModel;
-import com.ap.ui.view.GameView;
 import com.ap.ui.widget.Clock;
 import com.ap.ui.widget.InventoryMenu;
 import com.ap.ui.widget.ItemContainer;
@@ -66,7 +65,7 @@ public class Farm implements IMap {
     private MapManager mapManager;
     private WeatherSystem weatherSystem;
 
-    private WeatherManager weatherManager;
+    private WeatherEffects weatherEffects;
 
     private GameScreen gameScreen;
     private GdxGame game;
@@ -108,7 +107,7 @@ public class Farm implements IMap {
         timeSystem = gameScreen.getTimeSystem();
         weatherSystem = gameScreen.getWeatherSystem();
 
-        weatherManager = new WeatherManager(assetService, engine, stage, audioService);
+        weatherEffects = new WeatherEffects(assetService, engine, stage, audioService);
 
         RayHandler.useDiffuseLight(true);
         rayHandler = new RayHandler(world);
@@ -116,7 +115,6 @@ public class Farm implements IMap {
 
     @Override
     public void setup(MapAsset map) {
-
         // Adding systems to the engine
         engine.addSystem(new PhysicMoveSystem());
         engine.addSystem(new PhysicSystem(world, Constraints.PHYSIC_STEP_INTERVAL, mapManager));
@@ -129,9 +127,15 @@ public class Farm implements IMap {
         engine.addSystem(new SeasonalGraphicSystem(assetService, timeSystem));
         engine.addSystem(new AdjustAlphaSystem(engine));
         engine.addSystem(new RenderSystem(batch, viewport, camera));
-        engine.addSystem(new TileSelectionSystem(batch, itemContainer, stage, engine, world, gameScreen));
+        // Actually it would be better we create a class for forest, but because of simplicity just hardcode it
+        if(map == MapAsset.Farm1) {
+            engine.addSystem(new TileSelectionSystem(batch, itemContainer, stage, engine, world, gameScreen));
+        }
         engine.addSystem(new ControllerSystem(inventoryMenu, engine));
+        engine.addSystem(new PlayerCoinSystem(clock));
         //engine.addSystem(new PhysicDebugRenderSystem(camera, world));
+
+        timeSystem.addTimeListener(new TimeListener());
 
         // Setup consumers
         Consumer<TiledMap> renderConsumer = engine.getSystem(RenderSystem.class)::setMap;
@@ -146,18 +150,20 @@ public class Farm implements IMap {
         TiledMap startMap = tiledService.load(map);
         this.map = startMap;
         tiledService.setMap(startMap);
+
     }
 
     @Override
     public void load() {
         game.setInputProcessors(stage, keyboardController);
-        weatherSystem.setWeatherConsumer(weatherManager::onWeatherChanged);
+        weatherSystem.setWeatherConsumer(weatherEffects::onWeatherChanged);
         engine.getSystem(CameraSystem.class).setMap(map);
     }
 
     @Override
     public void leave() {
         engine.getSystem(ControllerSystem.class).reset();
+        weatherEffects.removeActors();
     }
 
     @Override
@@ -169,5 +175,14 @@ public class Farm implements IMap {
         stage.draw();
         rayHandler.setCombinedMatrix(camera.combined);
         rayHandler.updateAndRender();
+    }
+
+    class TimeListener implements ITimeListener {
+
+        @Override
+        public void onSeasonChanged(Season season) {
+            tiledService.changeSeasonTileset(season);
+        }
+
     }
 }
