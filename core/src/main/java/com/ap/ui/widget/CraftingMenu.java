@@ -350,5 +350,4 @@ public class CraftingMenu extends Actor {
             return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
         }
     }
-
 }
