@@ -1,28 +1,20 @@
 package com.ap.maps;
 
 import com.ap.Constraints;
-import com.ap.asset.AtlasAsset;
 import com.ap.asset.MapAsset;
 import com.ap.asset.MusicAsset;
-import com.ap.asset.SoundAsset;
-import com.ap.component.Graphic;
-import com.ap.component.GreenhouseCmp;
 import com.ap.component.Player;
-import com.ap.items.ItemFactory;
 import com.ap.managers.MapManager;
 import com.ap.managers.MineManager;
-import com.ap.managers.PlayerManager;
-import com.ap.model.GameManager;
+import com.ap.managers.GameManager;
 import com.ap.model.Season;
 import com.ap.model.ServerPlayer;
 import com.ap.notifiers.CreateMapNotifier;
-import com.ap.notifiers.ShowMessageNotifier;
 import com.ap.system.*;
 import com.ap.system.universal.ITimeListener;
 import com.ap.system.universal.NetworkEntitySystem;
 import com.ap.utils.Helper;
 import com.badlogic.ashley.core.Entity;
-import com.badlogic.ashley.core.Family;
 
 public class Mine extends MapAdaptor {
     private MineManager mineManager;
@@ -73,7 +65,7 @@ public class Mine extends MapAdaptor {
     @Override
     public void load(Entity player) {
         super.load(player);
-        Helper.findPlayer(players, Player.mapper.get(player).id).playerManager.getAudioService().playMusic(MusicAsset.Mine);
+        players.first().playerManager.getAudioService().playMusic(MusicAsset.Mine);
     }
 
     @Override
