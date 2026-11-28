@@ -399,6 +399,7 @@ core/src/main/java/com/ap/
 Developed as a collaborative software engineering and game development project.
 
 - **Parsa Sabzei** — [GitHub](https://github.com/ParsaSabzei)
+- **Mohammad Ilia Sardarmehni - [GitHub](https://github.com/MISM06)
 
 See the repository's contributor history for additional contributors.
 
